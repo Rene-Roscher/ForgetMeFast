@@ -13,7 +13,7 @@ COPY public ./public
 RUN npm run build
 
 # --- 2. PHP-Abhängigkeiten ---------------------------------------------------------------------------------------------
-FROM dunglas/frankenphp:1-php8.3-alpine@sha256:df92e348a4239f51ca5519af0fb578c1eea0ccd427eaf2704d7b44cf9f680d4c AS vendor
+FROM dunglas/frankenphp:1-php8.3-alpine@sha256:9da795f599861c7d3ca4fdb265b64b0d051b2de9cacd6387f256ec589654f839 AS vendor
 COPY --from=composer:2.8@sha256:5248900ab8b5f7f880c2d62180e40960cd87f60149ec9a1abfd62ac72a02577c /usr/bin/composer /usr/bin/composer
 WORKDIR /app
 COPY composer.json composer.lock ./
@@ -22,7 +22,7 @@ COPY . .
 RUN composer dump-autoload --no-dev --classmap-authoritative --no-interaction
 
 # --- 3. Laufzeit -------------------------------------------------------------------------------------------------------
-FROM dunglas/frankenphp:1-php8.3-alpine@sha256:df92e348a4239f51ca5519af0fb578c1eea0ccd427eaf2704d7b44cf9f680d4c AS runtime
+FROM dunglas/frankenphp:1-php8.3-alpine@sha256:9da795f599861c7d3ca4fdb265b64b0d051b2de9cacd6387f256ec589654f839 AS runtime
 RUN apk upgrade --no-cache && apk add --no-cache tini \
     && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 WORKDIR /app
