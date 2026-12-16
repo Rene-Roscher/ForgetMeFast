@@ -3,7 +3,7 @@
 # Basis-Images sind auf einen Digest festgenagelt; Dependabot hebt sie an (.github/dependabot.yml).
 
 # --- 1. Oberfläche bauen (Node nur hier, nicht im fertigen Image) ------------------------------------------------------
-FROM node:24.11.1-alpine@sha256:682368d8253e0c3364b803956085c456a612d738bd635926d73fa24db3ce53d7 AS assets
+FROM node:26.14.0-alpine@sha256:454d0b047f8c94058fee4e5c4c05c6ff84eb61989321c334cbb6f343f295a9eb AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
